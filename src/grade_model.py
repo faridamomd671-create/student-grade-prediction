@@ -1,11 +1,8 @@
-"""Reusable parts of the student-grade study.
+"""Shared pieces of the grade study.
 
-Kept in a module rather than pasted into the notebook so the same feature
-definitions and the same metric code are used for cross-validation and for the
-external test set. A model evaluated two different ways is not evaluated.
+Kept in a module rather than pasted into the notebook so the feature lists, the
+preprocessing and the metric code are the same everywhere.
 """
-
-from __future__ import annotations
 
 import numpy as np
 import pandas as pd
@@ -33,7 +30,7 @@ EARLY_FEATURES = [
 LATE_FEATURES = EARLY_FEATURES + ["G1", "G2"]
 
 
-def load_students(path: str | "os.PathLike[str]") -> pd.DataFrame:
+def load_students(path):
     """Read one of the UCI files (semicolon separated)."""
     df = pd.read_csv(path, sep=";")
     if TARGET not in df.columns:
@@ -41,8 +38,8 @@ def load_students(path: str | "os.PathLike[str]") -> pd.DataFrame:
     return df
 
 
-def features_and_target(df: pd.DataFrame, feature_set: str = "early"):
-    """Return X, y for 'early' (no prior grades) or 'late' (with G1 and G2)."""
+def features_and_target(df, feature_set="early"):
+    """Return X and y for 'early' (no prior grades) or 'late' (with G1 and G2)."""
     columns = {"early": EARLY_FEATURES, "late": LATE_FEATURES}[feature_set]
     missing = [c for c in columns if c not in df.columns]
     if missing:
@@ -50,7 +47,7 @@ def features_and_target(df: pd.DataFrame, feature_set: str = "early"):
     return df[columns].copy(), df[TARGET].astype(float).copy()
 
 
-def make_preprocessor(X: pd.DataFrame) -> ColumnTransformer:
+def make_preprocessor(X):
     """One-hot the categorical columns, scale the numeric ones."""
     categorical = X.select_dtypes(include="object").columns.tolist()
     numeric = [c for c in X.columns if c not in categorical]
@@ -63,8 +60,8 @@ def make_preprocessor(X: pd.DataFrame) -> ColumnTransformer:
     )
 
 
-def build_models(X: pd.DataFrame) -> dict[str, Pipeline]:
-    """Three estimators on the same preprocessing, plus a do-nothing baseline."""
+def build_models(X):
+    """The three estimators, on the same preprocessing."""
     pre = make_preprocessor(X)
     return {
         "mean baseline": Pipeline([("pre", "passthrough"), ("model", DummyRegressor(strategy="mean"))]),
@@ -84,8 +81,8 @@ def build_models(X: pd.DataFrame) -> dict[str, Pipeline]:
     }
 
 
-def metrics(y_true, y_pred) -> dict[str, float]:
-    """The three numbers this project reports, computed one way only."""
+def metrics(y_true, y_pred):
+    """RMSE, MAE and R2, computed one way only."""
     return {
         "rmse": float(np.sqrt(mean_squared_error(y_true, y_pred))),
         "mae": float(mean_absolute_error(y_true, y_pred)),
@@ -93,7 +90,7 @@ def metrics(y_true, y_pred) -> dict[str, float]:
     }
 
 
-def cross_validate(model, X: pd.DataFrame, y: pd.Series, n_splits: int = 5, seed: int = 42) -> pd.DataFrame:
+def cross_validate(model, X, y, n_splits=5, seed=42):
     """K-fold cross-validation, one row of metrics per fold."""
     folds = KFold(n_splits=n_splits, shuffle=True, random_state=seed)
     rows = []
@@ -105,6 +102,6 @@ def cross_validate(model, X: pd.DataFrame, y: pd.Series, n_splits: int = 5, seed
     return pd.DataFrame(rows)
 
 
-def predict_from_prior_grade(df: pd.DataFrame) -> np.ndarray:
-    """Baseline for the late feature set: assume next grade equals the last one."""
+def predict_from_prior_grade(df):
+    """Baseline for the late set: assume the next grade equals the last one."""
     return df["G2"].astype(float).clip(0, 20).to_numpy()
