@@ -1,0 +1,8 @@
+feature_set,model,rmse,mae,r2
+early,gradient boosting,4.2232,3.0213,0.1481
+early,ridge,4.6158,3.3018,-0.0176
+early,mean baseline,4.8124,3.5578,-0.1062
+late,copy G2 (baseline),2.0076,0.962,0.8075
+late,ridge,2.1176,1.1665,0.7858
+late,gradient boosting,2.1912,1.3909,0.7707
+late,mean baseline,4.8124,3.5578,-0.1062

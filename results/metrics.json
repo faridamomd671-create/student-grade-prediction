@@ -1,0 +1,180 @@
+{
+ "data": {
+  "train_course": "student-por.csv (Portuguese)",
+  "train_rows": 649,
+  "test_course": "student-mat.csv (mathematics)",
+  "test_rows": 395,
+  "source": "UCI Machine Learning Repository, dataset 320 (Cortez & Silva, 2006)"
+ },
+ "cross_validation": [
+  {
+   "feature_set": "early",
+   "model": "ridge",
+   "rmse": 2.7512,
+   "rmse_std": 0.3154,
+   "mae": 2.0028,
+   "r2": 0.2475
+  },
+  {
+   "feature_set": "early",
+   "model": "gradient boosting",
+   "rmse": 2.812,
+   "rmse_std": 0.3613,
+   "mae": 2.1344,
+   "r2": 0.2209
+  },
+  {
+   "feature_set": "early",
+   "model": "mean baseline",
+   "rmse": 3.2113,
+   "rmse_std": 0.4404,
+   "mae": 2.4105,
+   "r2": -0.0134
+  },
+  {
+   "feature_set": "late",
+   "model": "copy G2 (baseline)",
+   "rmse": 1.2942,
+   "rmse_std": 0.2611,
+   "mae": 0.7672,
+   "r2": 0.8367
+  },
+  {
+   "feature_set": "late",
+   "model": "ridge",
+   "rmse": 1.2952,
+   "rmse_std": 0.3154,
+   "mae": 0.8424,
+   "r2": 0.8366
+  },
+  {
+   "feature_set": "late",
+   "model": "gradient boosting",
+   "rmse": 1.4046,
+   "rmse_std": 0.2604,
+   "mae": 0.9436,
+   "r2": 0.8053
+  },
+  {
+   "feature_set": "late",
+   "model": "mean baseline",
+   "rmse": 3.2113,
+   "rmse_std": 0.4404,
+   "mae": 2.4105,
+   "r2": -0.0134
+  }
+ ],
+ "external_test": [
+  {
+   "feature_set": "early",
+   "model": "gradient boosting",
+   "rmse": 4.2232,
+   "mae": 3.0213,
+   "r2": 0.1481
+  },
+  {
+   "feature_set": "early",
+   "model": "ridge",
+   "rmse": 4.6158,
+   "mae": 3.3018,
+   "r2": -0.0176
+  },
+  {
+   "feature_set": "early",
+   "model": "mean baseline",
+   "rmse": 4.8124,
+   "mae": 3.5578,
+   "r2": -0.1062
+  },
+  {
+   "feature_set": "late",
+   "model": "copy G2 (baseline)",
+   "rmse": 2.0076,
+   "mae": 0.962,
+   "r2": 0.8075
+  },
+  {
+   "feature_set": "late",
+   "model": "ridge",
+   "rmse": 2.1176,
+   "mae": 1.1665,
+   "r2": 0.7858
+  },
+  {
+   "feature_set": "late",
+   "model": "gradient boosting",
+   "rmse": 2.1912,
+   "mae": 1.3909,
+   "r2": 0.7707
+  },
+  {
+   "feature_set": "late",
+   "model": "mean baseline",
+   "rmse": 4.8124,
+   "mae": 3.5578,
+   "r2": -0.1062
+  }
+ ],
+ "top_features": [
+  {
+   "feature": "G2",
+   "increase_in_rmse": 2.9757,
+   "std": 0.1434
+  },
+  {
+   "feature": "absences",
+   "increase_in_rmse": 0.3671,
+   "std": 0.0341
+  },
+  {
+   "feature": "G1",
+   "increase_in_rmse": 0.0721,
+   "std": 0.019
+  },
+  {
+   "feature": "age",
+   "increase_in_rmse": 0.0234,
+   "std": 0.0128
+  },
+  {
+   "feature": "romantic",
+   "increase_in_rmse": 0.0168,
+   "std": 0.0117
+  },
+  {
+   "feature": "traveltime",
+   "increase_in_rmse": 0.0058,
+   "std": 0.0067
+  },
+  {
+   "feature": "failures",
+   "increase_in_rmse": 0.0048,
+   "std": 0.0138
+  },
+  {
+   "feature": "studytime",
+   "increase_in_rmse": 0.0028,
+   "std": 0.0071
+  },
+  {
+   "feature": "school",
+   "increase_in_rmse": 0.0014,
+   "std": 0.0061
+  },
+  {
+   "feature": "higher",
+   "increase_in_rmse": 0.0007,
+   "std": 0.0029
+  },
+  {
+   "feature": "paid",
+   "increase_in_rmse": 0.0005,
+   "std": 0.001
+  },
+  {
+   "feature": "internet",
+   "increase_in_rmse": -0.0012,
+   "std": 0.0029
+  }
+ ]
+}
